@@ -59,6 +59,8 @@ def max_independent_set(adj, n):
         # Greedy colouring of the complement candidates.
         verts = []
         colors = []
+        add_vert = verts.append
+        add_color = colors.append
         pool = candidates
         color = 0
         while pool:
@@ -67,8 +69,8 @@ def max_independent_set(adj, n):
             while avail:
                 low = avail & -avail
                 v = low.bit_length() - 1
-                verts.append(v)
-                colors.append(color)
+                add_vert(v)
+                add_color(color)
                 pool ^= low
                 avail ^= low
                 avail &= ~cadj[v]
